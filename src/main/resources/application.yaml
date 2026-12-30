@@ -8,18 +8,17 @@ spring:
     password: "1"
     driver-class-name: org.postgresql.Driver
 
-    jpa:
-      show-sql: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
       hibernate:
-        ddl-auto: create
-      properties:
-        hibernate:
-          format_sql: true
-          dialect: org.hibernate.dialect.PostgreSQLDialect
-          default_schema: redis
+        format_sql: true
+        default_schema: redis
 
-    data:
-      redis:
-        host: localhost
-        port: 6379
-        timeout: 3s
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3s

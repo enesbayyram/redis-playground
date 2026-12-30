@@ -4,11 +4,11 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class RedisPlaygroundApplication {
+public class RedisPlaygroundApplicationStarter {
 
 
 	public static void main(String[] args) {
-		SpringApplication.run(RedisPlaygroundApplication.class, args);
+		SpringApplication.run(RedisPlaygroundApplicationStarter.class, args);
 	}
 
 }
