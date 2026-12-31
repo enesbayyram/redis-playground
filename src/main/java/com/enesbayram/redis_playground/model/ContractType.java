@@ -1,8 +1,7 @@
 package com.enesbayram.redis_playground.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import com.enesbayram.redis_playground.enums.ContractEnumType;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +16,8 @@ import lombok.Setter;
 public class ContractType extends BaseEntity {
 
     @Column(name = "name", nullable = false)
-    private String name;
+    @Enumerated(EnumType.STRING)
+    private ContractEnumType name;
 
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;

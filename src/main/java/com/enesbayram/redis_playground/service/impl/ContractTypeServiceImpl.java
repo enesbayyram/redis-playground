@@ -2,6 +2,7 @@ package com.enesbayram.redis_playground.service.impl;
 
 import com.enesbayram.redis_playground.dto.DtoContractType;
 import com.enesbayram.redis_playground.dto.iu.DtoContractTypeIU;
+import com.enesbayram.redis_playground.enums.ContractEnumType;
 import com.enesbayram.redis_playground.model.ContractType;
 import com.enesbayram.redis_playground.repository.ContractTypeRepository;
 import com.enesbayram.redis_playground.service.IContractTypeService;
@@ -40,6 +41,13 @@ public class ContractTypeServiceImpl implements IContractTypeService {
     public DtoContractType getContractTypeById(String id) {
         ContractType contractType = contractTypeRepository.findById(id).orElse(null);
         return contractType != null ? modelMapper.map(contractType, DtoContractType.class) : null;
+    }
+
+    @Override
+    public DtoContractType getContractTypeByName(ContractEnumType contractEnumType) {
+        return contractTypeRepository.getContractTypeByName(contractEnumType)
+                .map(contractType -> modelMapper.map(contractType, DtoContractType.class))
+                .orElse(null);
     }
 
     @Override
